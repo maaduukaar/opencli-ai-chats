@@ -1,0 +1,14 @@
+{
+  "name": "opencli-ai-chats",
+  "owner": {
+    "name": "OpenCLI AI Chats contributors"
+  },
+  "plugins": [
+    {
+      "name": "opencli-ai-chats",
+      "description": "Agent skills for Alice, DeepSeek, GigaChat, Kimi and Qwen through OpenCLI Browser Bridge, plus cross-chat comparisons.",
+      "source": "./skills",
+      "license": "Apache-2.0"
+    }
+  ]
+}

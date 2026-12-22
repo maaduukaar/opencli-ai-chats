@@ -1,0 +1,19 @@
+{
+  "name": "opencli-ai-chats",
+  "interface": {
+    "displayName": "OpenCLI AI Chats"
+  },
+  "plugins": [
+    {
+      "name": "opencli-ai-chats",
+      "source": {
+        "source": "local",
+        "path": "./skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

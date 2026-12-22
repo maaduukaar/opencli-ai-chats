@@ -1,0 +1,17 @@
+{
+  "name": "opencli-ai-chats",
+  "version": "0.1.0",
+  "description": "Agent skills for Alice, DeepSeek, GigaChat, Kimi and Qwen through OpenCLI Browser Bridge, plus cross-chat comparisons.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "OpenCLI AI Chats contributors"
+  },
+  "skills": [
+    "./alice-ai-chat",
+    "./deepseek-ai-chat",
+    "./gigachat-ai-chat",
+    "./kimi-ai-chat",
+    "./qwen-ai-chat",
+    "./compare-ai-chats"
+  ]
+}
