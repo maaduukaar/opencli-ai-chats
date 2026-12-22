@@ -1,0 +1,2 @@
+Read the attached fictional timetable. Which train leaves Pine after 08:15 but before 09:00?
+Respond with just one JSON object with keys "train" (name) and "departure" (HH:MM). Do not add Markdown fences.

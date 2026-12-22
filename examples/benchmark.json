@@ -1,0 +1,19 @@
+{
+  "targets": [
+    { "id": "alice", "site": "alice-ai", "model": "auto" },
+    { "id": "giga", "site": "gigachat", "model": "fast" }
+  ],
+  "cases": [
+    {
+      "id": "count",
+      "prompt": "A shop packs 7 boxes with 8 cups each and ships 9 cups. Return only the number of cups left.",
+      "expect": { "exact": "47" }
+    },
+    {
+      "id": "schedule",
+      "promptFile": "prompt.txt",
+      "files": ["schedule.md"],
+      "expect": { "jsonEquals": { "train": "Cedar", "departure": "08:40" } }
+    }
+  ]
+}
