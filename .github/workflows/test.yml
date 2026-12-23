@@ -10,6 +10,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         node: [22, 24]
+        opencli: ['2.1.0', '2.2.0']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,5 +25,5 @@ jobs:
       - run: npm test
       - run: python -X utf8 -m unittest discover -s benchmark
       - run: python -X utf8 benchmark/run.py examples/benchmark.json --replay examples/replay
-      - run: npm install -g --ignore-scripts @jackwener/opencli@2.1.0
+      - run: npm install -g --ignore-scripts '@jackwener/opencli@${{ matrix.opencli }}'
       - run: npm run smoke
