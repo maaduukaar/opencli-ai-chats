@@ -2,9 +2,11 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
+[Шесть навыков на skills.sh](https://skills.sh/maaduukaar/opencli-ai-chats) · [`compare-ai-chats` вошёл в Agentic Awesome Skills v23.1.0](https://github.com/sickn33/agentic-awesome-skills/tree/v23.1.0/skills/compare-ai-chats)
+
 Отправляйте запросы и файлы в **Алису AI, DeepSeek, GigaChat, Kimi и Qwen** из терминала. Сохраняйте ответы в Markdown, возвращайтесь к прерванным диалогам и сравнивайте несколько чатов на одних и тех же заданиях.
 
-Пять плагинов работают через [OpenCLI](https://github.com/jackwener/OpenCLI) и ваш профиль Chrome. Ключи API нейросетей не нужны. Это независимый проект. Правила сервисов, ограничения аккаунтов и тарифов сохраняются.
+Пять адаптеров работают через [OpenCLI](https://github.com/jackwener/OpenCLI) и ваш профиль Chrome. Ключи API нейросетей не нужны. Это независимый проект. Правила сервисов, ограничения аккаунтов и тарифов сохраняются.
 
 ## Попробовать без браузера
 
@@ -19,18 +21,24 @@ python benchmark/run.py examples/benchmark.json --replay examples/replay
 
 ## Установка
 
-Нужны Node.js 22+, OpenCLI 2.1.0 или новее, Chrome и [расширение Browser Bridge](https://github.com/jackwener/OpenCLI#readme). После установки расширения проверьте подключение командой `opencli doctor`. Войдите вручную только в нужные сервисы. Лучше использовать отдельный профиль без несохранённых черновиков.
+Нужны Node.js 22+, Git, Chrome и [расширение Browser Bridge](https://github.com/jackwener/OpenCLI#readme). В OpenCLI 2.2 удалили старый установщик плагинов. Теперь подключаем [локальные JS-адаптеры](https://github.com/jackwener/OpenCLI/blob/main/docs/guide/extending-opencli.md). Один способ проверен на версиях 2.2.0 и 2.1.0. Команды подходят для PowerShell, Bash и zsh. Если репозиторий уже скачан, откройте его папку вместо повторного клонирования.
 
-```powershell
+```sh
 npm install -g @jackwener/opencli
-# PowerShell, из корня репозитория
-opencli plugin install $PWD.Path
-opencli list --site alice-ai -f json
+git clone https://github.com/maaduukaar/opencli-ai-chats.git
+cd opencli-ai-chats
+node scripts/adapters.mjs link --review
+node scripts/adapters.mjs link
+opencli adapter check qwen-ai
+opencli doctor
 ```
 
-В Bash и zsh: `opencli plugin install "$PWD"`. Для установки одного коннектора вместо корня передайте абсолютный путь к его папке, например `opencli plugin install "$PWD/plugins/alice-ai"`. Не переносите её отдельно от общей библиотеки: OpenCLI создаёт ссылку на исходный каталог.
+Войдите вручную в нужные сервисы. Лучше использовать отдельный профиль без несохранённых черновиков.
 
-Для опубликованной копии на GitHub замените `OWNER` на имя владельца: `opencli plugin install github:OWNER/opencli-ai-chats`. Чтобы установить только GigaChat, добавьте `/gigachat` в конец. Не совмещайте разные способы установки и одноимённые локальные коннекторы в одном профиле OpenCLI.
+- **Один сервис:** вместо подключения всех пяти выполните `node scripts/adapters.mjs link qwen-ai`. Устанавливать зависимости внутри проекта не нужно.
+- **Как это работает:** скрипт создаёт ссылки на [папки сервисов](clis/) в `~/.opencli/clis/` (в Windows — junction). Для отдельного профиля задайте `OPENCLI_CONFIG_DIR` в той же консоли для скрипта и OpenCLI. Скрипт не заменяет чужие ссылки и папки. Не перемещайте исходники после подключения. Локальные адаптеры имеют приоритет над одноимёнными встроенными командами.
+- **Обновление и отключение:** проверьте изменения, затем выполните `git pull --ff-only`. Команда `node scripts/adapters.mjs unlink qwen-ai` удалит только ссылку на Qwen из этой копии. Без имени сервиса отключатся все пять. Перед подключением или отключением можно добавить `--review`.
+- **Переход с 2.1:** после обновления до 2.2 подключите адаптеры по инструкции выше, даже если раньше пользовались установщиком. Только в 2.1 по-прежнему работает и `opencli plugin install github:maaduukaar/opencli-ai-chats`. Не совмещайте два способа в одной конфигурации. Сохраните локальные правки перед заменой старой установки.
 
 ## Сервисы
 
@@ -46,7 +54,7 @@ opencli list --site alice-ai -f json
 
 ## Работа с чатом
 
-У всех пяти плагинов есть команды `status`, `models`, `new`, `ask`, `read` и `continue`. Для выбора профиля укажите `--profile ALIAS` сразу после `opencli`.
+У всех пяти адаптеров есть команды `status`, `models`, `new`, `ask`, `read` и `continue`. Для выбора профиля укажите `--profile ALIAS` сразу после `opencli`.
 
 ```sh
 opencli gigachat status -f json
@@ -73,7 +81,7 @@ opencli gigachat read --conv "CHAT_URL" --out runs/recovered.md -f json
 | `--comparison` | Что произойдёт |
 | --- | --- |
 | `manual` | По умолчанию выбор остаётся за вами. Нажмите нужную кнопку в Qwen и выполните `opencli qwen-ai read`. |
-| `first` | Плагин выберет «Ответ 1» и дождётся итогового сообщения. |
+| `first` | Адаптер выберет «Ответ 1» и дождётся итогового сообщения. |
 | `agent` | Агент сопоставит оба текста с заданием. Для автономных прогонов можно настроить отдельный оценщик. |
 
 **Выбор отправляет предпочтение в Qwen**, а не просто скрывает окно. Команда `read` ничего не выбирает.
@@ -90,7 +98,7 @@ opencli qwen-ai ask "Объясни приливы в двух предложе�
 
 ## Навыки для агентов
 
-В [коллекции](skills/) пять навыков по сервисам и [compare-ai-chats](skills/compare-ai-chats/SKILL.md) для сравнения. Из корня репозитория выполните `npx skills add . --list` для просмотра и `npx skills add .` для установки. Из опубликованной копии: `npx skills add OWNER/opencli-ai-chats`. Есть манифесты для Codex и Claude Code. Для работы скиллов плагины OpenCLI нужно установить отдельно.
+В [коллекции](skills/) пять навыков по сервисам и [compare-ai-chats](skills/compare-ai-chats/SKILL.md) для сравнения. Из корня репозитория выполните `npx skills add . --list` для просмотра и `npx skills add .` для установки. Из опубликованной копии: `npx skills add maaduukaar/opencli-ai-chats`. Есть манифесты для Codex и Claude Code. Для работы скиллов адаптеры OpenCLI нужно установить отдельно.
 
 Отправляйте только разрешённые к передаче данные. Не публикуйте логи, адреса приватных чатов и ответы без проверки. Офлайн-тесты не подтверждают работу текущего интерфейса сервисов.
 

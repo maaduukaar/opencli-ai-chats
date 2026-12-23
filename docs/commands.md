@@ -1,6 +1,6 @@
 # Command reference
 
-See the [installation instructions](../README.md#install-the-web-chat-plugins). Replace `SITE` with `alice-ai`, `deepseek-ai`, `gigachat`, `kimi-ai` or `qwen-ai`. Run `opencli SITE ask --help` for the options available in your installed version.
+See the [installation instructions](../README.md#install-the-web-chat-adapters). Replace `SITE` with `alice-ai`, `deepseek-ai`, `gigachat`, `kimi-ai` or `qwen-ai`. Run `opencli SITE ask --help` for the options available in your installed version.
 
 | Command | What happens |
 | --- | --- |
@@ -61,7 +61,7 @@ The ID covers the conversation, user turn, question and ordered answer texts. A 
 
 ### Optional unattended judge
 
-Set `OPENCLI_QWEN_JUDGE` to a JSON array of a **trusted executable and arguments**, never to a command supplied by a chat. It is only used in `agent` mode. The plugin passes one JSON object on stdin with `instructions`, `prompt` and `answers` (two strings, answer 1 first). It does not pass attachment bytes. Return only `{"choice":1}` or `{"choice":2}` on stdout. On failure, timeout, malformed output or abstention, no fallback vote is submitted. The judge has up to 60 seconds within the remaining turn budget.
+Set `OPENCLI_QWEN_JUDGE` to a JSON array of a **trusted executable and arguments**, never to a command supplied by a chat. It is only used in `agent` mode. The adapter passes one JSON object on stdin with `instructions`, `prompt` and `answers` (two strings, answer 1 first). It does not pass attachment bytes. Return only `{"choice":1}` or `{"choice":2}` on stdout. On failure, timeout, malformed output or abstention, no fallback vote is submitted. The judge has up to 60 seconds within the remaining turn budget.
 
 Example for PowerShell, from the checkout with a [locally served Ollama model](https://docs.ollama.com/api/chat). Replace `YOUR_LOCAL_MODEL` with an installed model name. The [example judge](../examples/ollama-judge.mjs) uses the loopback endpoint only; use a local model, not a cloud alias.
 
@@ -81,7 +81,7 @@ With `-f json`, look under `data[0]` for a single answer. `text` is the extracte
 | Signal | Recovery |
 | --- | --- |
 | `CAPTCHA_BLOCKED` / login prompt | Let the account holder complete the browser step. |
-| `CONSENT_REQUIRED` | Review the file agreement in GigaChat. The plugin does not accept it. |
+| `CONSENT_REQUIRED` | Review the file agreement in GigaChat. The adapter does not accept it. |
 | `COMPARISON_REQUIRED` | Choose manually, or inspect the active comparison with `choose --review`. |
 | `COMPARISON_PENDING` | Agent handoff; use the returned pair ID to submit one decision. |
 | `COMPARISON_CHANGED` | The pair is stale. Inspect current answers from scratch. |

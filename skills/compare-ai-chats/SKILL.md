@@ -6,7 +6,9 @@ license: Apache-2.0
 
 # Compare web chat responses
 
-Use OpenCLI AI Chats plus Browser Bridge for live runs. For a local-only comparison, score the provided answers without invoking a browser.
+Use the OpenCLI AI Chats JS adapters plus Browser Bridge for live runs. For a local-only comparison, score the provided answers without invoking a browser.
+
+If a selected site is missing, check the [adapter setup](https://github.com/maaduukaar/opencli-ai-chats#install-the-web-chat-adapters) and `OPENCLI_CONFIG_DIR`. The skill alone does not install adapters.
 
 ## Select a fair comparison
 

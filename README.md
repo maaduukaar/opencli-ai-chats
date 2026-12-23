@@ -2,9 +2,11 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
+[Six skills on skills.sh](https://skills.sh/maaduukaar/opencli-ai-chats) · [`compare-ai-chats` included in Agentic Awesome Skills v23.1.0](https://github.com/sickn33/agentic-awesome-skills/tree/v23.1.0/skills/compare-ai-chats)
+
 Send a prompt and files to **Alice, DeepSeek, GigaChat, Kimi or Qwen** from a terminal. Save the final reply as Markdown, return to an interrupted chat, or compare several web interfaces using the same inputs.
 
-The five plugins use [OpenCLI](https://github.com/jackwener/OpenCLI) and a Chrome session you control. No provider API keys are required. This is an independent project, not an official integration. Each service's terms, account requirements, quotas and prices still apply.
+The five adapters use [OpenCLI](https://github.com/jackwener/OpenCLI) and a Chrome session you control. No provider API keys are required. This is an independent project, not an official integration. Each service's terms, account requirements, quotas and prices still apply.
 
 ```sh
 # Preview the request without uploading the file or sending a message.
@@ -22,30 +24,26 @@ python benchmark/run.py examples/benchmark.json --replay examples/replay
 
 The [benchmark](benchmark/README.md) writes a Markdown comparison, JSON results, replies and a streaming event log into a new folder under `runs/`. Replay does not contact providers or claim to measure live latency.
 
-## Install the web chat plugins
+## Install the web chat adapters
 
-1. Use Node.js 22+ and [OpenCLI 2.1.0 or newer with Browser Bridge](https://github.com/jackwener/OpenCLI#readme). Install the Chrome extension, then run `opencli doctor`.
-2. Install the bundle from the **absolute path** of this checkout. Keep the checkout: a local plugin is linked, not copied.
-3. Sign in manually at the sites you intend to use. Prefer a dedicated browser profile with no unsaved drafts.
+Use Node.js 22+, Git and Chrome with [Browser Bridge](https://github.com/jackwener/OpenCLI#readme). OpenCLI 2.2 removed its plugin installer. This project uses [local JS adapters](https://github.com/jackwener/OpenCLI/blob/main/docs/guide/extending-opencli.md), tested with both 2.2.0 and 2.1.0. Run these commands in PowerShell, Bash or zsh; skip the clone and change into your checkout if you already have it.
 
 ```sh
 npm install -g @jackwener/opencli
-# From the repository root in Bash or zsh:
-opencli plugin install "$PWD"
-opencli list --site qwen-ai -f json
+git clone https://github.com/maaduukaar/opencli-ai-chats.git
+cd opencli-ai-chats
+node scripts/adapters.mjs link --review
+node scripts/adapters.mjs link
+opencli adapter check qwen-ai
+opencli doctor
 ```
 
-PowerShell: `opencli plugin install $PWD.Path`. To install only one adapter from a checkout, pass its absolute directory instead, for example `opencli plugin install "$PWD/plugins/alice-ai"`. Keep the sibling `plugins/_shared` directory.
+Sign in manually at the sites you intend to use. Prefer a dedicated profile without unsaved drafts.
 
-For a published GitHub fork, replace `OWNER` with its account name and choose **one** installation style:
-
-```sh
-opencli plugin install github:OWNER/opencli-ai-chats
-# Or only one provider:
-opencli plugin install github:OWNER/opencli-ai-chats/gigachat
-```
-
-Local root installs appear as `opencli-ai-chats`; Git monorepo installs appear as individual sites. Avoid installing both or keeping user adapters with the same site names. See [OpenCLI plugin management](https://github.com/jackwener/OpenCLI/blob/main/docs/guide/plugins.md).
+- **One site:** use `node scripts/adapters.mjs link qwen-ai` instead of linking all five. No local npm install is needed.
+- **How it works:** the script links each selected [site directory](clis/) into `~/.opencli/clis/` (Windows junctions, symlinks elsewhere). Set `OPENCLI_CONFIG_DIR` to use another configuration for both the script and the CLI. Existing files and unrelated links are never replaced. Keep the checkout in place. Local adapters take precedence over built-ins of the same name.
+- **Update or remove:** review upstream changes, then `git pull --ff-only`. Run `node scripts/adapters.mjs unlink qwen-ai` to remove only this checkout's Qwen link, or omit the site to unlink all five. Both actions accept `--review`.
+- **Migration:** with 2.2 link a checkout as above, even if you used the old installer. On 2.1 only, `opencli plugin install github:maaduukaar/opencli-ai-chats` remains supported as an alternative. Do not combine both methods in one configuration. Back up local customizations before changing an existing installation.
 
 ## Choose a provider
 
@@ -61,7 +59,7 @@ These are UI controls, not guarantees about underlying model versions. Alice and
 
 ## Ask, read, continue
 
-Every plugin provides `status`, `models`, `new`, `ask`, `read` and `continue`. JSON is best for agents. To choose a profile, place `--profile ALIAS` immediately after `opencli`.
+Every adapter provides `status`, `models`, `new`, `ask`, `read` and `continue`. JSON is best for agents. To choose a profile, place `--profile ALIAS` immediately after `opencli`.
 
 ```sh
 opencli gigachat status -f json
@@ -93,17 +91,17 @@ Set `OPENCLI_QWEN_COMPARISON` for a session default. An explicit flag takes prec
 
 ## Agent Skills
 
-The [six skills](skills/) include one per provider and [compare-ai-chats](skills/compare-ai-chats/SKILL.md). They teach agents how to use the plugins; **installing skills alone does not install OpenCLI or the adapters**.
+The [six skills](skills/) include one per provider and [compare-ai-chats](skills/compare-ai-chats/SKILL.md). They teach agents how to use the adapters; **installing skills alone does not install OpenCLI or the adapters**.
 
 ```sh
 # Inspect first, then select skills and agents interactively.
 npx skills add . --list
 npx skills add .
-# From a published fork: npx skills add OWNER/opencli-ai-chats
+# From GitHub: npx skills add maaduukaar/opencli-ai-chats
 ```
 
 The repository also includes local marketplace manifests for Codex and Claude Code. Example request: “Compare these two approved public notes in Alice and GigaChat, save both replies and report missing dates. Don't send any other files.”
 
 ## Privacy and development
 
-Browser sessions can access private conversations. Review inputs, protect output folders and do not execute model-generated code blindly. The plugins do not export your cookies or store API keys. Offline tests do not verify today's live site layout. See [Security](SECURITY.md), [Contributing](CONTRIBUTING.md) and [Apache-2.0](LICENSE).
+Browser sessions can access private conversations. Review inputs, protect output folders and do not execute model-generated code blindly. The adapters do not export your cookies or store API keys. Offline tests do not verify today's live site layout. See [Security](SECURITY.md), [Contributing](CONTRIBUTING.md) and [Apache-2.0](LICENSE).

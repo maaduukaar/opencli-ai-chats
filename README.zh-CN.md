@@ -2,9 +2,11 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
+[skills.sh 上的六个技能](https://skills.sh/maaduukaar/opencli-ai-chats) · [`compare-ai-chats` 已收录至 Agentic Awesome Skills v23.1.0](https://github.com/sickn33/agentic-awesome-skills/tree/v23.1.0/skills/compare-ai-chats)
+
 在终端中使用 **Alice、DeepSeek、GigaChat、Kimi 和 Qwen** 的网页版：发送提示词和附件，将最终回复保存为 Markdown，继续未完成的对话，或用相同的输入比较多个服务。
 
-这是一组独立开发的 [OpenCLI](https://github.com/jackwener/OpenCLI) 插件，使用你已登录的 Chrome 会话。无需模型提供商的 API 密钥。各服务的使用条款、账号限制、配额和费用仍然适用。
+这是一组独立开发的 [OpenCLI](https://github.com/jackwener/OpenCLI) 适配器，使用你已登录的 Chrome 会话。无需模型提供商的 API 密钥。各服务的使用条款、账号限制、配额和费用仍然适用。
 
 ## 离线体验
 
@@ -19,18 +21,24 @@ python benchmark/run.py examples/benchmark.json --replay examples/replay
 
 ## 安装
 
-需要 Node.js 22+、OpenCLI 2.1.0 或更高版本、Chrome 和 [Browser Bridge 扩展](https://github.com/jackwener/OpenCLI#readme)。安装扩展后运行 `opencli doctor`，手动登录要使用的网站。建议使用独立的浏览器配置文件，避免覆盖未发送的草稿。
+需要 Node.js 22+、Git、Chrome 和 [Browser Bridge 扩展](https://github.com/jackwener/OpenCLI#readme)。OpenCLI 2.2 移除了旧版插件安装命令。以下[本地 JS 适配器](https://github.com/jackwener/OpenCLI/blob/main/docs/guide/extending-opencli.md)安装方式已在 2.2.0 和 2.1.0 上验证，适用于 PowerShell、Bash 和 zsh。如果已有仓库，请直接进入仓库根目录，无需重复克隆。
 
 ```sh
 npm install -g @jackwener/opencli
-# 在仓库根目录使用 Bash 或 zsh
-opencli plugin install "$PWD"
-opencli list --site qwen-ai -f json
+git clone https://github.com/maaduukaar/opencli-ai-chats.git
+cd opencli-ai-chats
+node scripts/adapters.mjs link --review
+node scripts/adapters.mjs link
+opencli adapter check qwen-ai
+opencli doctor
 ```
 
-PowerShell 使用 `opencli plugin install $PWD.Path`。仅安装单个插件时，请指定其绝对路径，例如 `opencli plugin install "$PWD/plugins/qwen-ai"`。本地安装使用链接，请保留仓库和共享目录 `plugins/_shared`。
+请手动登录所需的网站。建议使用独立的浏览器配置文件，以免影响未发送的草稿。
 
-从已发布的 GitHub 仓库安装时，将 `OWNER` 替换为仓库所有者：`opencli plugin install github:OWNER/opencli-ai-chats`。如只需 Qwen，在末尾添加 `/qwen-ai`。不要同时安装同名的本地适配器和插件。
+- **单个站点：** 如果只需要 Qwen，请改用 `node scripts/adapters.mjs link qwen-ai`。无需在仓库内安装 npm 依赖。
+- **工作方式：** 脚本将[各站点目录](clis/)链接到 `~/.opencli/clis/`（Windows 使用目录联接，其他平台使用符号链接）。若要隔离配置，请为脚本和 OpenCLI 设置同一个 `OPENCLI_CONFIG_DIR`。脚本不会覆盖已有文件、目录或其他链接。请保留仓库位置。本地适配器优先于同名内置命令。
+- **更新或移除：** 审查变更后执行 `git pull --ff-only`。使用 `node scripts/adapters.mjs unlink qwen-ai` 仅移除本仓库的 Qwen 链接，省略站点名则移除全部五个链接。两种操作均可用 `--review` 预览。
+- **从 2.1 迁移：** 升级到 2.2 后，请按上面的步骤链接本地仓库。仅在 2.1 上仍可选择旧命令 `opencli plugin install github:maaduukaar/opencli-ai-chats`。不要在同一配置中混用两种方式。请先备份本地修改。
 
 ## 服务和参数
 
@@ -46,7 +54,7 @@ PowerShell 使用 `opencli plugin install $PWD.Path`。仅安装单个插件时�
 
 ## 使用
 
-五个插件均提供 `status`、`models`、`new`、`ask`、`read` 和 `continue`。指定浏览器配置时，在 `opencli` 后面加上 `--profile ALIAS`。
+五个适配器均提供 `status`、`models`、`new`、`ask`、`read` 和 `continue`。指定浏览器配置时，在 `opencli` 后面加上 `--profile ALIAS`。
 
 ```sh
 opencli qwen-ai status -f json
@@ -80,7 +88,7 @@ opencli qwen-ai ask "用两句话解释潮汐。" --new --comparison agent -f js
 
 ## Agent Skills
 
-[六个技能](skills/)包含五个单站技能和一个[跨站比较技能](skills/compare-ai-chats/SKILL.md)。在仓库根目录使用 `npx skills add . --list` 查看，使用 `npx skills add .` 安装。已发布的仓库可用 `npx skills add OWNER/opencli-ai-chats`。项目也提供 Codex 和 Claude Code 的插件清单。安装技能不会自动安装 OpenCLI 和站点插件。
+[六个技能](skills/)包含五个单站技能和一个[跨站比较技能](skills/compare-ai-chats/SKILL.md)。在仓库根目录使用 `npx skills add . --list` 查看，使用 `npx skills add .` 安装。已发布的仓库可用 `npx skills add maaduukaar/opencli-ai-chats`。项目也提供 Codex 和 Claude Code 的插件清单。安装技能不会自动安装 OpenCLI 和站点适配器。
 
 只上传获准分享的数据。日志、私人对话地址和回复可能包含敏感信息。离线测试无法验证网站的最新界面。
 

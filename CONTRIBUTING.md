@@ -13,13 +13,13 @@ python -X utf8 -m unittest discover -s benchmark
 python -X utf8 benchmark/run.py examples/benchmark.json --replay examples/replay
 ```
 
-These commands need no API keys, browser, Python packages or npm dependencies. With OpenCLI 2.1.0 installed globally, also run `npm run smoke`. It copies only plugin sources and manifests to a temporary directory, installs individual plugins and the bundle in isolated OpenCLI configs, and checks command discovery and adapter definitions. It never asks a live chat. The host may warn that esbuild is missing; these JavaScript-only adapters do not require it.
+These commands need no API keys, browser, Python packages or npm dependencies. Run `npm run smoke` with OpenCLI on PATH, or set `OPENCLI_ENTRY` to a specific OpenCLI Node entry point. The test links one and then all five sites in a temporary configuration, checks all 31 commands, and unlinks them without starting a browser. On 2.1 it also checks both legacy installation paths. CI covers OpenCLI 2.1 and 2.2 on Windows and Linux.
 
 ## Layout
 
-- [plugins](plugins/) contains one directory per provider. `index.js` registers the commands, `provider.js` maps the site-specific options and URL shape, and `utils.js` implements DOM behavior. OpenCLI discovery looks for direct calls to `cli()` in the entry modules.
-- [Shared code](plugins/_shared/) handles command behavior, origin checks, submission tracking, time budgets, uploads and continuation. Keep site-specific selectors in the provider.
-- The [root entry](index.js) is for local directory installs. The [manifest](opencli-plugin.json) selects individual plugins for Git installs. Exercise both paths when changing registration.
+- [clis](clis/) contains one directory per provider. `index.js` registers the commands, `provider.js` maps the site-specific options and URL shape, and `utils.js` implements DOM behavior. OpenCLI discovery looks for direct calls to `cli()` in the entry modules.
+- [Shared code](clis/_shared/) handles command behavior, origin checks, submission tracking, time budgets, uploads and continuation. Keep site-specific selectors in the provider.
+- The [link manager](scripts/adapters.mjs) follows OpenCLI’s local JS adapter layout. Keep [the compatibility entry](index.js) and [manifest](opencli-plugin.json) for 2.1 only. Both paths must load the same sources.
 - [Skills](skills/) must work when installed separately from the repository. Update both marketplace manifests and the user-facing docs if discovery changes.
 - [Benchmark](benchmark/) is standard-library Python. Keep live requests opt-in. Replays must never open Chrome.
 

@@ -6,7 +6,9 @@ license: Apache-2.0
 
 # DeepSeek web chat
 
-Use the OpenCLI AI Chats plugin `deepseek-ai` with Browser Bridge. Verify it is installed with `opencli list --site deepseek-ai -f json`. If the user specifies a Chrome profile, put `--profile ALIAS` immediately after `opencli`. Never request cookies or passwords.
+Use the OpenCLI AI Chats adapter `deepseek-ai` with Browser Bridge. Verify it is installed with `opencli list --site deepseek-ai -f json`. If the user specifies a Chrome profile, put `--profile ALIAS` immediately after `opencli`. Never request cookies or passwords.
+
+If commands are missing, check the active `OPENCLI_CONFIG_DIR` and the [adapter setup](https://github.com/maaduukaar/opencli-ai-chats#install-the-web-chat-adapters). On OpenCLI 2.2 link the site directory from a reviewed checkout; do not overwrite local commands.
 
 ## Choose the turn
 
