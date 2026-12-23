@@ -6,7 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const source = fileURLToPath(new URL('../clis/', import.meta.url));
+// The host registers the real directory. A Windows 8.3 name in a junction
+// target would make its ESM imports appear to come from a different root.
+const source = fs.realpathSync.native(fileURLToPath(new URL('../clis/', import.meta.url)));
 const sites = ['alice-ai', 'deepseek-ai', 'gigachat', 'kimi-ai', 'qwen-ai'];
 const usage = 'node scripts/adapters.mjs link|unlink [--review] [site ...]\nSites: ' + sites.join(', ');
 
