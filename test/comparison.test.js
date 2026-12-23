@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { commandsFor } from '../plugins/_shared/commands.js';
-import { scopedPage } from '../plugins/_shared/page.js';
-import { provider } from '../plugins/qwen-ai/provider.js';
-import { comparisonContext, resolveComparison } from '../plugins/qwen-ai/comparison.js';
-import { waitForResponse } from '../plugins/qwen-ai/utils.js';
-import { runAutoContinueLoop } from '../plugins/_shared/ai-chat-utils.js';
+import { commandsFor } from '../clis/_shared/commands.js';
+import { scopedPage } from '../clis/_shared/page.js';
+import { provider } from '../clis/qwen-ai/provider.js';
+import { comparisonContext, resolveComparison } from '../clis/qwen-ai/comparison.js';
+import { waitForResponse } from '../clis/qwen-ai/utils.js';
+import { runAutoContinueLoop } from '../clis/_shared/ai-chat-utils.js';
 
 const commands = Object.fromEntries(commandsFor(provider).map(c => [c.name, c.func]));
 const deadline = () => Date.now() + 15000;

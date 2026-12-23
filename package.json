@@ -1,6 +1,6 @@
 {
   "name": "opencli-ai-chats",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compare AI web chats from a signed-in browser with OpenCLI and Agent Skills",
   "license": "Apache-2.0",
   "private": true,

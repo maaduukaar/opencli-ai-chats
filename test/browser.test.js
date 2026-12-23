@@ -4,12 +4,12 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {trackSubmission, failureStatus} from '../plugins/_shared/diagnostics.js';
-import {computeRemainingTimeoutSec, ensureTabFocused, withFocusLock, isAllowedHost, runAutoContinueLoop, ResponseObservation, responseTiming} from '../plugins/_shared/ai-chat-utils.js';
-import {extractLastAssistantResponse as qwenResponse, selectModel as qwenSelectModel, submitPrompt as qwenSubmit, waitForResponse as waitForQwen} from '../plugins/qwen-ai/utils.js';
-import {submitPrompt as deepseekSubmit, getDeepSeekState} from '../plugins/deepseek-ai/utils.js';
-import {submitPrompt as aliceSubmit} from '../plugins/alice-ai/utils.js';
-import {waitForResponse as waitForKimi, detectAndDismissKimiModalError} from '../plugins/kimi-ai/utils.js';
+import {trackSubmission, failureStatus} from '../clis/_shared/diagnostics.js';
+import {computeRemainingTimeoutSec, ensureTabFocused, withFocusLock, isAllowedHost, runAutoContinueLoop, ResponseObservation, responseTiming} from '../clis/_shared/ai-chat-utils.js';
+import {extractLastAssistantResponse as qwenResponse, selectModel as qwenSelectModel, submitPrompt as qwenSubmit, waitForResponse as waitForQwen} from '../clis/qwen-ai/utils.js';
+import {submitPrompt as deepseekSubmit, getDeepSeekState} from '../clis/deepseek-ai/utils.js';
+import {submitPrompt as aliceSubmit} from '../clis/alice-ai/utils.js';
+import {waitForResponse as waitForKimi, detectAndDismissKimiModalError} from '../clis/kimi-ai/utils.js';
 
 const answer = 'A finished response.';
 

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { scopedPage } from '../plugins/_shared/page.js';
-import { copyButtonText } from '../plugins/_shared/copy.js';
+import { scopedPage } from '../clis/_shared/page.js';
+import { copyButtonText } from '../clis/_shared/copy.js';
 
 const reply = 'A final **answer**.\n\n```js\nconst x = 1;\n```';
 const clipboardWrite = () => assert.fail('must not write to the system clipboard');
@@ -49,7 +49,7 @@ function simulate(provider) {
 }
 
 for (const site of ['alice-ai', 'deepseek-ai', 'gigachat', 'kimi-ai', 'qwen-ai']) {
-    const { provider } = await import('../plugins/' + site + '/provider.js');
+    const { provider } = await import('../clis/' + site + '/provider.js');
     test(site + ' runs the actual browser extractor and restores clipboard methods', async () => {
         const { page, clipboard, clicks } = simulate(provider);
         const result = await provider.api.extractLastAssistantResponse(page);

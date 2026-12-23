@@ -4,15 +4,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { commandsFor } from '../plugins/_shared/commands.js';
-import { scopedPage } from '../plugins/_shared/page.js';
-import { checkConsent } from '../plugins/gigachat/utils.js';
-import { recordSubmit, trackSubmission } from '../plugins/_shared/diagnostics.js';
+import { commandsFor } from '../clis/_shared/commands.js';
+import { scopedPage } from '../clis/_shared/page.js';
+import { checkConsent } from '../clis/gigachat/utils.js';
+import { recordSubmit, trackSubmission } from '../clis/_shared/diagnostics.js';
 import {
     detectLikelyTruncation, isAllowedHost, parseFileList, runAutoContinueLoop, stageFileInBrowser,
-} from '../plugins/_shared/ai-chat-utils.js';
+} from '../clis/_shared/ai-chat-utils.js';
 
-const manifest = JSON.parse(fs.readFileSync(new URL('../opencli-plugin.json', import.meta.url)));
+const sites = fs.readdirSync(new URL('../clis/', import.meta.url)).filter(name => !name.startsWith('_'));
 const hosts = ['chat.example.org'];
 const url = 'https://chat.example.org/chat/abc';
 const page = { evaluate: async () => url };
@@ -48,7 +48,8 @@ function fake(overrides = {}) {
     return { commands, trace, provider };
 }
 
-for (const [site, { path: folder }] of Object.entries(manifest.plugins)) {
+for (const site of sites) {
+    const folder = 'clis/' + site;
     const { provider } = await import('../' + folder + '/provider.js');
     test(site + ' exposes the common API and all write previews are inert', async () => {
         const cmds = commandsFor(provider);

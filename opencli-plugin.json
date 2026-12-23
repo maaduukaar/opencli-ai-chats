@@ -1,33 +1,33 @@
 {
   "name": "opencli-ai-chats",
-  "version": "0.1.0",
-  "opencli": ">=2.1.0",
+  "version": "0.2.0",
+  "opencli": ">=2.1.0 <2.2.0",
   "description": "Browser chat adapters with attachments and Markdown export",
   "plugins": {
     "alice-ai": {
-      "path": "plugins/alice-ai",
+      "path": "clis/alice-ai",
       "description": "Yandex Alice web chat",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     "deepseek-ai": {
-      "path": "plugins/deepseek-ai",
+      "path": "clis/deepseek-ai",
       "description": "DeepSeek web chat",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     "gigachat": {
-      "path": "plugins/gigachat",
+      "path": "clis/gigachat",
       "description": "GigaChat web chat",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     "kimi-ai": {
-      "path": "plugins/kimi-ai",
+      "path": "clis/kimi-ai",
       "description": "Kimi web chat",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     "qwen-ai": {
-      "path": "plugins/qwen-ai",
+      "path": "clis/qwen-ai",
       "description": "Qwen International web chat",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   }
 }

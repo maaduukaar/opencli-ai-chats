@@ -23,12 +23,13 @@ const manifest = json('opencli-plugin.json');
 assert.equal(pkg.version, manifest.version);
 assert.equal(pkg.license, 'Apache-2.0');
 assert.ok(read('LICENSE').includes('END OF TERMS AND CONDITIONS'));
-const sites = Object.keys(manifest.plugins);
+const sites = fs.readdirSync('clis').filter(s => !s.startsWith('_')).sort();
+assert.deepEqual(Object.keys(manifest.plugins).sort(), sites);
 assert.equal(sites.length, 5);
 for (const site of sites) {
     const entry = manifest.plugins[site];
     assert.equal(entry.version, pkg.version);
-    assert.equal(entry.path, 'plugins/' + site);
+    assert.equal(entry.path, 'clis/' + site);
     assert.ok(fs.existsSync(entry.path + '/index.js'));
 }
 

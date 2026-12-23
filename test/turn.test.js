@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
-import { commandsFor } from '../plugins/_shared/commands.js';
-import { provider } from '../plugins/gigachat/provider.js';
+import { commandsFor } from '../clis/_shared/commands.js';
+import { provider } from '../clis/gigachat/provider.js';
 
 // Exercise the real plugin from navigation to extraction against a tiny fake DOM.
 // No replacement of adapter methods, service calls or real browser state.
